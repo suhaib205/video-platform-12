@@ -1,0 +1,232 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Nursing Quiz Brand Colors */
+    --background: 210 25% 97%;
+    --foreground: 220 35% 20%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 35% 20%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 35% 20%;
+    --primary: 220 100% 59%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 214 100% 96%;
+    --secondary-foreground: 220 35% 20%;
+    --muted: 210 20% 94%;
+    --muted-foreground: 220 15% 50%;
+    --accent: 214 100% 96%;
+    --accent-foreground: 220 35% 20%;
+    --destructive: 0 72% 61%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 65% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 91% 55%;
+    --warning-foreground: 0 0% 100%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 220 100% 59%;
+    --radius: 0.75rem;
+    
+    /* Custom colors */
+    --navy: 220 35% 20%;
+    --medical-blue: 220 100% 59%;
+    --soft-blue: 214 100% 96%;
+    --cool-grey: 220 15% 50%;
+    --light-bg: 210 25% 97%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    direction: rtl;
+  }
+}
+
+@layer components {
+  /* Card Styles */
+  .nursing-card {
+    @apply bg-white rounded-2xl shadow-[0_10px_30px_rgba(26,43,76,0.08)] border border-[#E2E8F0] transition-all duration-300;
+  }
+  
+  .nursing-card:hover {
+    @apply shadow-[0_14px_40px_rgba(26,43,76,0.12)] -translate-y-1;
+  }
+  
+  /* Button Styles */
+  .btn-primary {
+    @apply bg-[#2E6BFF] text-white px-6 py-3 rounded-xl font-semibold transition-all duration-200;
+    @apply hover:bg-[#1a5aee] hover:-translate-y-0.5 hover:shadow-lg;
+    @apply active:translate-y-0;
+  }
+  
+  .btn-secondary {
+    @apply bg-white text-[#1A2B4C] px-6 py-3 rounded-xl font-semibold border-2 border-[#E2E8F0];
+    @apply transition-all duration-200 hover:border-[#2E6BFF] hover:text-[#2E6BFF];
+  }
+  
+  /* Section Styles */
+  .section-primary {
+    @apply bg-[#F6F8FA];
+  }
+  
+  .section-secondary {
+    @apply bg-[#EAF2FF];
+  }
+  
+  /* Text Styles */
+  .text-heading {
+    @apply text-[#1A2B4C] font-bold leading-tight;
+  }
+  
+  .text-body {
+    @apply text-[#6B7A99] leading-relaxed;
+  }
+  
+  /* Progress Ring Animation */
+  .progress-ring-circle {
+    transition: stroke-dashoffset 0.5s ease-in-out;
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+  }
+  
+  /* Watermark Animation */
+  @keyframes watermark-move {
+    0%, 100% {
+      transform: translateX(-8%);
+    }
+    50% {
+      transform: translateX(8%);
+    }
+  }
+  
+  .watermark-animate {
+    animation: watermark-move 6s ease-in-out infinite;
+  }
+  
+  /* Badge Styles */
+  .badge-earned {
+    @apply bg-[#27C079] text-white px-3 py-1 rounded-full text-sm font-medium;
+  }
+  
+  .badge-pending {
+    @apply bg-[#F5A623] text-white px-3 py-1 rounded-full text-sm font-medium;
+  }
+  
+  /* Admin Badge */
+  .admin-badge {
+    @apply bg-[#2E6BFF] text-white px-3 py-1 rounded-full text-xs font-bold;
+  }
+  
+  /* Scrollbar Styles */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-[#F6F8FA];
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-[#CBD5E1] rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-[#94A3B8];
+  }
+  
+  /* Input Focus */
+  .input-focus {
+    @apply focus:ring-2 focus:ring-[#2E6BFF] focus:border-[#2E6BFF] outline-none transition-all;
+  }
+  
+  /* Video Player Overlay */
+  .video-overlay {
+    @apply absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent;
+  }
+  
+  /* Accordion Styles */
+  .accordion-item {
+    @apply border-b border-[#E2E8F0] last:border-b-0;
+  }
+  
+  /* Tab Styles */
+  .tab-active {
+    @apply bg-[#2E6BFF] text-white;
+  }
+  
+  .tab-inactive {
+    @apply text-[#6B7A99] hover:text-[#1A2B4C] hover:bg-[#F6F8FA];
+  }
+}
+
+@layer utilities {
+  /* Animation Utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out forwards;
+  }
+  
+  .animate-slide-in-right {
+    animation: slideInRight 0.5s ease-out forwards;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  /* Gradient Text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-[#2E6BFF] to-[#1a5aee] bg-clip-text text-transparent;
+  }
+  
+  /* Glass Effect */
+  .glass {
+    @apply bg-white/80 backdrop-blur-md;
+  }
+}
